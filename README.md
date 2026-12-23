@@ -40,9 +40,7 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 
 ## 下载
 
-> 第一个公开版本 1.2.0 还没有上传，上传后可以在 [Releases](https://github.com/XRH66/oxherd/releases) 下载。
-
-下载这两个文件：
+在 [Releases](https://github.com/XRH66/oxherd/releases/latest) 下载这两个文件：
 
 - `Oxherd-Setup-1.2.0.exe`：安装包，约 334 MB；
 - `Oxherd-Setup-1.2.0.exe.sha256`：用来核对文件是否完整，可以不下。
@@ -93,6 +91,8 @@ Get-FileHash .\Oxherd-Setup-1.2.0.exe -Algorithm SHA256
 
 ## 日常使用
 
+- **主页**：打字发送就开始新会话，建在左栏选中的项目里；下面列出最近的会话。点左上角的 **Oxherd** 随时回来。
+- **主题**：在 **设置 → 主题** 里选，共 7 套，各有深色和浅色；动效可以关掉，也可以调丰富。
 - **关闭窗口**：点右上角的 ×，窗口会缩到托盘，后台正在跑的任务不会中断。
 - **托盘菜单**：右键任务栏右下角的 Oxherd 图标，有这些选项：
 
