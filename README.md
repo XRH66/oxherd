@@ -36,26 +36,26 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 | 权限 | 安装和启动时需要点一次管理员授权 |
 | 网络 | 安装和首次设置不联网；对话时需要能连到你选的模型服务；自动更新需要能连到 GitHub |
 | 模型 | 需要你自己的 API Key，例如 DeepSeek、Anthropic、OpenAI 或兼容 OpenAI 接口的服务 |
-| 端口 | 本机 `5178`、`8504`、`8506` 三个端口没有被其他程序占用 |
+| 端口 | 本机 `5178` 端口没有被其他程序占用 |
 
 ## 下载
 
 在 [Releases](https://github.com/XRH66/oxherd/releases/latest) 下载这两个文件：
 
-- `Oxherd-Setup-1.2.1.exe`：安装包，约 334 MB；
-- `Oxherd-Setup-1.2.1.exe.sha256`：用来核对文件是否完整，可以不下。
+- `Oxherd-Setup-1.2.2.exe`：安装包，约 334 MB；
+- `Oxherd-Setup-1.2.2.exe.sha256`：用来核对文件是否完整，可以不下。
 
 想核对的话，在 PowerShell 里运行下面的命令，把结果和 `.sha256` 文件里的值比一下：
 
 ```powershell
-Get-FileHash .\Oxherd-Setup-1.2.1.exe -Algorithm SHA256
+Get-FileHash .\Oxherd-Setup-1.2.2.exe -Algorithm SHA256
 ```
 
 ## 安装与首次运行
 
 ### 1. 运行安装包
 
-- 双击 `Oxherd-Setup-1.2.1.exe`。
+- 双击 `Oxherd-Setup-1.2.2.exe`。
 - 安装包没有数字签名，Windows 可能会弹出「Windows 已保护你的电脑」。点 **更多信息 → 仍要运行**。
 - 可以自己选安装目录，默认是 `%LOCALAPPDATA%\Programs\Oxherd`。
 - 弹出管理员授权时点 **是**。
@@ -151,7 +151,7 @@ Get-FileHash .\Oxherd-Setup-1.2.1.exe -Algorithm SHA256
 Oxherd 以管理员身份运行，这样智能体执行命令、操控桌面时才有足够的权限。
 
 **第一次进入时提示后台服务启动失败？**
-新电脑冷启动比较慢。先等一会儿，再在托盘菜单里点「确保后台服务运行」。如果还是不行，看看 `%LOCALAPPDATA%\pi-web-win11\logs` 里的日志，再确认 `5178`、`8504`、`8506` 端口没有被别的程序占用。
+新电脑冷启动比较慢。先等一会儿，再在托盘菜单里点「确保后台服务运行」。如果还是不行，看看 `%LOCALAPPDATA%\pi-web-win11\logs` 里的日志，再确认 `5178` 端口没有被别的程序占用。
 
 **电脑上已经装了 Node.js 或 Git，会冲突吗？**
 不会。Oxherd 只用安装目录里自带的那一套，不改系统 PATH，也不动你已经装的版本。
@@ -163,7 +163,7 @@ Oxherd 以管理员身份运行，这样智能体执行命令、操控桌面时�
 
 | 组件 | 版本 |
 | --- | --- |
-| Oxherd 桌面程序（Electron） | 1.2.1 |
+| Oxherd 桌面程序（Electron） | 1.2.2 |
 | Pi 编码智能体 | 1.11.0 |
 | pi-web 会话服务 | 1.202612.6 |
 | Node.js | 24.22.3 |
