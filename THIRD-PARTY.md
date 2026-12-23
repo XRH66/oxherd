@@ -10,9 +10,9 @@
 | fd | 10.5.2 | MIT 或 Apache-2.0 | https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip | 同下载来源所在仓库 |
 | jq | 1.8.2 | MIT | https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-amd64.exe | 同下载来源所在仓库 |
 | uv | 0.14.0 | MIT 或 Apache-2.0 | https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip | 同下载来源所在仓库 |
-| @earendil-works/pi-coding-agent | 1.10.0 | MIT | npm | npm 包内 |
-| @jmfederico/pi-web | 1.202612.4 | MIT | npm | npm 包内 |
-| pi-mcp-extension | 1.16.20 | MIT | npm | https://github.com/irahardianto/pi-mcp-extension.git |
-| pi-deepseek-cache | 0.6.2 | MIT | npm | https://github.com/ruanbw/pi-deepseek-cache.git |
+| @earendil-works/pi-coding-agent | 1.11.0 | MIT | npm | npm 包内 |
+| @jmfederico/pi-web | 1.202612.6 | MIT | npm | npm 包内 |
+| pi-mcp-extension | 1.16.21 | MIT | npm | https://github.com/irahardianto/pi-mcp-extension.git |
+| pi-deepseek-cache | 0.6.3 | MIT | npm | https://github.com/ruanbw/pi-deepseek-cache.git |
 | pi-subagents | 0.90.0 | MIT | npm | https://github.com/nicobailon/pi-subagents.git |
-| pi-background-tasks | 2.6.10 | ISC | npm | https://github.com/ismailsaleekh/pi-background-tasks.git |
+| pi-background-tasks | 2.8.0 | ISC | npm | https://github.com/ismailsaleekh/pi-background-tasks.git |

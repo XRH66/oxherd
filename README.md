@@ -42,20 +42,20 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 
 在 [Releases](https://github.com/XRH66/oxherd/releases/latest) 下载这两个文件：
 
-- `Oxherd-Setup-1.2.0.exe`：安装包，约 334 MB；
-- `Oxherd-Setup-1.2.0.exe.sha256`：用来核对文件是否完整，可以不下。
+- `Oxherd-Setup-1.2.1.exe`：安装包，约 334 MB；
+- `Oxherd-Setup-1.2.1.exe.sha256`：用来核对文件是否完整，可以不下。
 
 想核对的话，在 PowerShell 里运行下面的命令，把结果和 `.sha256` 文件里的值比一下：
 
 ```powershell
-Get-FileHash .\Oxherd-Setup-1.2.0.exe -Algorithm SHA256
+Get-FileHash .\Oxherd-Setup-1.2.1.exe -Algorithm SHA256
 ```
 
 ## 安装与首次运行
 
 ### 1. 运行安装包
 
-- 双击 `Oxherd-Setup-1.2.0.exe`。
+- 双击 `Oxherd-Setup-1.2.1.exe`。
 - 安装包没有数字签名，Windows 可能会弹出「Windows 已保护你的电脑」。点 **更多信息 → 仍要运行**。
 - 可以自己选安装目录，默认是 `%LOCALAPPDATA%\Programs\Oxherd`。
 - 弹出管理员授权时点 **是**。
@@ -163,12 +163,12 @@ Oxherd 以管理员身份运行，这样智能体执行命令、操控桌面时�
 
 | 组件 | 版本 |
 | --- | --- |
-| Oxherd 桌面程序（Electron） | 1.2.0 |
-| Pi 编码智能体 | 1.10.0 |
-| pi-web 会话服务 | 1.202612.4 |
+| Oxherd 桌面程序（Electron） | 1.2.1 |
+| Pi 编码智能体 | 1.11.0 |
+| pi-web 会话服务 | 1.202612.6 |
 | Node.js | 24.22.3 |
 | Git for Windows（PortableGit） | 2.55.0 |
-| 社区扩展 | pi-mcp-extension 1.16.20、pi-deepseek-cache 0.6.2、pi-subagents 0.90.0、pi-background-tasks 2.6.10 |
+| 社区扩展 | pi-mcp-extension 1.16.21、pi-deepseek-cache 0.6.3、pi-subagents 0.90.0、pi-background-tasks 2.8.0 |
 | Oxherd 扩展（11 个） | checkpoint、cua-control、dcc-mutex、fast-search、permission-mode、pi-orchestrator、ptc-mode、subagent-control、xh-quota、xh-resilience、xh-suggest |
 | 命令行工具 | rg 16.0.0、fd 10.5.2、jq 1.8.2、uv 0.14.0 |
 
