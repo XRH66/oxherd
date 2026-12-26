@@ -4,7 +4,7 @@
 
 **for Pi · 非官方桌面端**
 
-Oxherd 是一个 Windows 桌面 AI 编程与办公助手。后端是 [Pi](https://github.com/earendil-works/pi) 编码智能体和 pi-web 会话服务，界面是专门重做的桌面前端，另外带一套自研扩展，提供任务调度、断线续跑、权限模式、检查点回滚、子智能体、桌面操控、接入 Blender 等软件的功能。
+Oxherd 是一个 Windows 桌面 AI 编程与办公助手。后端是 [Pi](https://github.com/earendil-works/pi) 编码智能体和 pi-web 会话服务，界面是专门重做的桌面前端，另外带一套自研扩展，提供任务调度、断线续跑、权限模式、检查点回滚、子智能体、桌面操控、接入 Photoshop、Blender 等软件的功能。
 
 **只需下载一个安装包，在什么都没装的电脑上也能直接用。** 不用另装 Node.js、Git 或 Python，也不会改系统 PATH。
 
@@ -32,7 +32,7 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 | 项目 | 要求 |
 | --- | --- |
 | 系统 | Windows 11 x64（开发和测试都在这个系统上） |
-| 磁盘 | 约 1.2 GB（程序本体加自带的运行环境）；自动更新时还要约 2 GB 空闲，更新完留下的安装包约占 670 MB |
+| 磁盘 | 约 1 GB（程序本体加自带的运行环境）；自动更新时还要约 2 GB 空闲，更新完留下的安装包约占 600 MB |
 | 权限 | 安装和启动时需要点一次管理员授权 |
 | 网络 | 安装和首次设置不联网；对话时需要能连到你选的模型服务；自动更新需要能连到 GitHub |
 | 模型 | 需要你自己的 API Key，例如 DeepSeek、Anthropic、OpenAI 或兼容 OpenAI 接口的服务 |
@@ -42,20 +42,20 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 
 在 [Releases](https://github.com/XRH66/oxherd/releases/latest) 下载这两个文件：
 
-- `Oxherd-Setup-1.3.1.exe`：安装包，约 334 MB；
-- `Oxherd-Setup-1.3.1.exe.sha256`：用来核对文件是否完整，可以不下。
+- `Oxherd-Setup-1.4.0.exe`：安装包，约 294 MB；
+- `Oxherd-Setup-1.4.0.exe.sha256`：用来核对文件是否完整，可以不下。
 
 想核对的话，在 PowerShell 里运行下面的命令，把结果和 `.sha256` 文件里的值比一下：
 
 ```powershell
-Get-FileHash .\Oxherd-Setup-1.3.1.exe -Algorithm SHA256
+Get-FileHash .\Oxherd-Setup-1.4.0.exe -Algorithm SHA256
 ```
 
 ## 安装与首次运行
 
 ### 1. 运行安装包
 
-- 双击 `Oxherd-Setup-1.3.1.exe`。
+- 双击 `Oxherd-Setup-1.4.0.exe`。
 - 安装包没有数字签名，Windows 可能会弹出「Windows 已保护你的电脑」。点 **更多信息 → 仍要运行**。
 - 可以自己选安装目录，默认是 `%LOCALAPPDATA%\Programs\Oxherd`。
 - 弹出管理员授权时点 **是**。
@@ -93,7 +93,7 @@ Get-FileHash .\Oxherd-Setup-1.3.1.exe -Algorithm SHA256
 
 - **主页**：打字发送就开始新会话，建在左栏选中的项目里；下面列出最近的会话。点左上角的 **Oxherd** 随时回来。
 - **草稿**：点“新建会话”只是打开草稿，发出去才真的建会话。每个工作区留一份，切走、重启都还在，可以从左栏打开或丢弃。
-- **软件模式**：点左栏的 **软件**，把 Blender 或 Gaea 接进一个会话，软件要自己先装好。右栏能看到软件的画面，智能体操作时你在旁边看；双击画面就换你动手，发一条消息就交还给它。
+- **软件模式**：点左栏的 **软件**，把 Photoshop、Blender 或 Gaea 接进一个会话，软件要自己先装好。右栏能看到软件的画面，智能体操作时你在旁边看；双击画面就换你动手，发一条消息就交还给它。
 - **主题**：在 **设置 → 主题** 里选，共 7 套，各有深色和浅色；动效可以关掉，也可以调丰富。圣诞装饰也在这一页打开。
 - **小火苗**：坐在输入框右上沿，用表情告诉你当前会话在干什么。右键点它可以解锁，解锁后能拖到别处、放大缩小；不想看到它，在 **设置 → 小火苗** 里关掉。
 - **关闭窗口**：点右上角的 ×，窗口会缩到托盘，后台正在跑的任务不会中断。
@@ -139,7 +139,7 @@ Get-FileHash .\Oxherd-Setup-1.3.1.exe -Algorithm SHA256
 | 安装目录（默认 `%LOCALAPPDATA%\Programs\Oxherd`） | 程序本体和自带的运行环境 |
 | `%USERPROFILE%\.pi\agent` | Pi 的设置、API Key（`auth.json`）、扩展、命令行工具、会话记录 |
 | `%APPDATA%\Oxherd` | 桌面窗口的状态、浏览器缓存、更新记录（`update.json`）；`backups` 里是更新前的设置备份 |
-| `%LOCALAPPDATA%\oxherd-updater` | 下载的更新和上一版安装包，约 670 MB；卸载时会删除 |
+| `%LOCALAPPDATA%\oxherd-updater` | 下载的更新和上一版安装包，约 600 MB；卸载时会删除 |
 | `%LOCALAPPDATA%\pi-web-win11\logs` | 后台服务和桌面程序（`desktop.log`）的日志，排查问题时用 |
 
 ## 常见问题
@@ -166,7 +166,7 @@ Oxherd 以管理员身份运行，这样智能体执行命令、操控桌面时�
 
 | 组件 | 版本 |
 | --- | --- |
-| Oxherd 桌面程序（Electron） | 1.3.1 |
+| Oxherd 桌面程序（Electron） | 1.4.0 |
 | Pi 编码智能体 | 1.11.0 |
 | pi-web 会话服务 | 1.202612.6 |
 | Node.js | 24.22.3 |
