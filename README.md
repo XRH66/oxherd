@@ -32,9 +32,9 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 | 项目 | 要求 |
 | --- | --- |
 | 系统 | Windows 11 x64（开发和测试都在这个系统上） |
-| 磁盘 | 约 1 GB（程序本体加自带的运行环境）；自动更新时还要约 2 GB 空闲，更新完留下的安装包约占 600 MB |
+| 磁盘 | 约 1 GB（程序本体加自带的运行环境），工具包另占约 400 MB；自动更新时还要约 2 GB 空闲，更新完留下的安装包约占 600 MB |
 | 权限 | 每次启动需要点一次管理员授权。安装时一般不需要，选“给所有用户安装”才要 |
-| 网络 | 安装和首次设置不联网；对话时需要能连到你选的模型服务；自动更新需要能连到 GitHub |
+| 网络 | 安装和首次设置不联网；工具包和自动更新需要能连到 GitHub，连不上也能使用；对话时需要能连到你选的模型服务 |
 | 模型 | 需要你自己的 API Key，例如 DeepSeek、Anthropic、OpenAI 或兼容 OpenAI 接口的服务 |
 | 端口 | 本机 `5178` 端口没有被其他程序占用 |
 
@@ -42,20 +42,20 @@ Oxherd 是独立项目，与 Pi 的开发方 Earendil 没有关系，也没有�
 
 在 [Releases](https://github.com/XRH66/oxherd/releases/latest) 下载这两个文件：
 
-- `Oxherd-Setup-1.5.0.exe`：安装包，约 294 MB；
-- `Oxherd-Setup-1.5.0.exe.sha256`：用来核对文件是否完整，可以不下。
+- `Oxherd-Setup-1.5.1.exe`：安装包，约 300 MB；
+- `Oxherd-Setup-1.5.1.exe.sha256`：用来核对文件是否完整，可以不下。
 
 想核对的话，在 PowerShell 里运行下面的命令，把结果和 `.sha256` 文件里的值比一下：
 
 ```powershell
-Get-FileHash .\Oxherd-Setup-1.5.0.exe -Algorithm SHA256
+Get-FileHash .\Oxherd-Setup-1.5.1.exe -Algorithm SHA256
 ```
 
 ## 安装与首次运行
 
 ### 1. 运行安装包
 
-- 双击 `Oxherd-Setup-1.5.0.exe`。
+- 双击 `Oxherd-Setup-1.5.1.exe`。
 - 安装包没有数字签名，Windows 可能会弹出「Windows 已保护你的电脑」。点 **更多信息 → 仍要运行**。
 - 可以自己选安装目录，默认是 `%LOCALAPPDATA%\Programs\Oxherd`。
 - 弹出管理员授权时点 **是**。
@@ -89,11 +89,20 @@ Get-FileHash .\Oxherd-Setup-1.5.0.exe -Algorithm SHA256
 
 以后再打开就直接进主界面，不会再出现准备页面。
 
+### 5. 工具包
+
+进入主界面后，程序会在后台下载一次工具包，约 114 MB，里面是 PowerShell 7、Python 及常用库和 7-Zip，供智能体执行命令。下载期间可以正常使用，装好后新开的会话就能用上。
+
+- 电脑上已经有 PowerShell 7 和 Python 的，不会下载。
+- 进度和结果在 **设置 → 运行环境** 里看，失败了可以重试。没有网时，可以在别的电脑上下好文件，再从这里选“从文件安装”。
+- 工具包只给 Oxherd 用，不改系统 PATH，也不动你已经装的版本。
+
 ## 日常使用
 
 - **主页**：打字发送就开始新会话，建在左栏选中的项目里；下面列出最近的会话。点左上角的 **Oxherd** 随时回来。
 - **草稿**：点“新建会话”只是打开草稿，发出去才真的建会话。每个工作区留一份，切走、重启都还在，可以从左栏打开或丢弃。
 - **软件操控**：点左栏的 **软件操控**，把 Photoshop、Blender 或 Gaea 接进一个会话，软件要自己先装好。右栏能看到软件的画面，智能体操作时你在旁边看；双击画面就换你动手，发一条消息就交还给它。装了几个版本时会在对话里让你选，没找到时让你指定文件夹。
+- **文件预览**：在右栏打开代码、文档、图片、视频、PDF、Word、PPT 和 Excel，不用另装软件。图片可以用滚轮缩放。
 - **上下文上限**：在对话页底部的状态行里选 400K（默认）或模型上限，用到九成时自动压缩较早的对话。
 - **主题**：在 **设置 → 主题** 里选，共 7 套，各有深色和浅色；动效可以关掉，也可以调丰富。圣诞装饰也在这一页打开。
 - **小火苗**：坐在输入框右上沿，用表情告诉你当前会话在干什么。右键点它可以解锁，解锁后能拖到别处、放大缩小；不想看到它，在 **设置 → 小火苗** 里关掉。
@@ -130,7 +139,7 @@ Get-FileHash .\Oxherd-Setup-1.5.0.exe -Algorithm SHA256
 ### 手动升级与卸载
 
 - **手动升级**：直接运行新版安装包。安装前会先停掉旧版正在用的后台进程，再覆盖安装，设置和会话都会保留。
-- **卸载**：在「设置 → 应用」里卸载 Oxherd。卸载时同样会先停掉后台进程，再删除程序目录。
+- **卸载**：在「设置 → 应用」里卸载 Oxherd。卸载时同样会先停掉后台进程，再删除程序目录和工具包。
 - 卸载**不会**删除 `~/.pi/agent`，里面的设置、密钥和会话记录都还在，重新安装后可以接着用。想彻底清理的话，删掉下一节列出的那几个目录即可。
 
 ## 数据存放位置
@@ -140,6 +149,7 @@ Get-FileHash .\Oxherd-Setup-1.5.0.exe -Algorithm SHA256
 | 安装目录（默认 `%LOCALAPPDATA%\Programs\Oxherd`） | 程序本体和自带的运行环境 |
 | `%USERPROFILE%\.pi\agent` | Pi 的设置、API Key（`auth.json`）、扩展、命令行工具、会话记录 |
 | `%APPDATA%\Oxherd` | 桌面窗口的状态、浏览器缓存、更新记录（`update.json`）；`backups` 里是更新前的设置备份 |
+| `%LOCALAPPDATA%\oxherd-tools` | 工具包，约 400 MB；卸载时会删除 |
 | `%LOCALAPPDATA%\oxherd-updater` | 下载的更新和上一版安装包，约 600 MB；卸载时会删除 |
 | `%LOCALAPPDATA%\pi-web-win11\logs` | 后台服务和桌面程序（`desktop.log`）的日志，排查问题时用 |
 
@@ -167,7 +177,7 @@ Oxherd 以管理员身份运行，这样智能体执行命令、操控桌面时�
 
 | 组件 | 版本 |
 | --- | --- |
-| Oxherd 桌面程序（Electron） | 1.5.0 |
+| Oxherd 桌面程序（Electron） | 1.5.1 |
 | Pi 编码智能体 | 1.11.0 |
 | pi-web 会话服务 | 1.202612.6 |
 | Node.js | 24.22.3 |
@@ -175,5 +185,7 @@ Oxherd 以管理员身份运行，这样智能体执行命令、操控桌面时�
 | 社区扩展 | pi-mcp-extension 1.16.21、pi-deepseek-cache 0.6.3、pi-subagents 0.90.0、pi-background-tasks 2.8.0 |
 | Oxherd 扩展（11 个） | checkpoint、cua-control、dcc-mutex、fast-search、permission-mode、pi-orchestrator、ptc-mode、subagent-control、xh-quota、xh-resilience、xh-suggest |
 | 命令行工具 | rg 16.0.0、fd 10.5.2、jq 1.8.2、uv 0.14.0 |
+
+不在安装包里、首次使用时下载的工具包：PowerShell 7.7.1、Python 3.12.16（带 Pillow、numpy、openpyxl、python-docx、python-pptx、pypdf、requests）、7-Zip 26.06。
 
 第三方组件及其许可证见 [THIRD-PARTY.md](THIRD-PARTY.md)，安装目录下的 `resources\runtime` 里也有一份。
