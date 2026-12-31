@@ -17,6 +17,7 @@
 | pi-subagents | 0.90.0 | MIT | npm | https://github.com/nicobailon/pi-subagents.git |
 | pi-background-tasks | 2.8.0 | ISC | npm | https://github.com/ismailsaleekh/pi-background-tasks.git |
 | @silurus/ooxml（Word、Excel、PPT 预览；改过中文日期格式） | 0.92.0 | MIT | npm | https://github.com/yukiyokotani/office-open-xml-viewer.git |
+| three（右栏 3D 模型交互预览器，按需加载） | 0.188.0 | MIT | npm | https://github.com/mrdoob/three.js.git |
 | speedtree/graph.py（SpeedTree 节点图解析，Copyright 2026 Long Hao） | — | MIT（完整文本见 `resources/workspace/connectors/speedtree/graph.LICENSE.txt`） | 随安装包 | 随安装包 |
 
 ## 工具包
